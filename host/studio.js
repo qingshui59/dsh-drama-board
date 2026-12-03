@@ -305,10 +305,14 @@ export function createStudio({ root, media, getSettings }) {
         }
         cursor += item.duration
       }
-      let audioOut = '[1:a]'
+      let audioOut = '[voice]'
       if (voiceLabels.length > 1) {
         graph.push(`${voiceLabels.join('')}amix=inputs=${voiceLabels.length}:normalize=0:duration=first[voice]`)
-        audioOut = '[voice]'
+      } else {
+        // 这一集一句配音都没有：让静音底噪穿过一个 anull，把 [1:a] 变成真正的滤镜输出。
+        // 否则 -map "[1:a]" 会报 “Output with label '1:a' does not exist in any
+        // defined filter graph”（退出码 234 / Invalid argument），整集都合成不出来。
+        graph.push('[1:a]anull[voice]')
       }
       const bgmPath = options.bgm && await exists(media.resolve(options.bgm)) ? media.resolve(options.bgm) : null
       if (bgmPath) {

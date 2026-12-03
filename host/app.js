@@ -22,6 +22,9 @@ import { httpError, readBody, readJsonBody, safeSegment, sendJson } from './util
 
 export const PREFIX = '/drama-board/api'
 
+// 测试素材独立于用户项目，ID 与素材库和前端引用的校验规则一致。
+const TEST_MEDIA_PID = 'engine-test'
+
 /** 默认引擎配置；docs/ 的在线演示也直接读这份，避免两处各写一份默认值。 */
 export const DEFAULT_SETTINGS = {
   keys: {},
@@ -315,7 +318,7 @@ export function createApp({ root, harness = null, log = () => {} }) {
           settings, signal: controller.signal, width: 720, height: 1280, refs: [],
           prompt: '竖屏9:16，电影质感，清晨的地铁站台，一束暖光照在空长椅上，浅景深',
         })
-        const asset = await media.save('_test', image.buffer, { kind: 'image', source: 'ai', provider: image.provider, model: image.model, prompt: '连通性测试' })
+        const asset = await media.save(TEST_MEDIA_PID, image.buffer, { kind: 'image', source: 'ai', provider: image.provider, model: image.model, prompt: '连通性测试' })
         sendJson(res, { ok: true, ms: Date.now() - started, asset, provider: image.provider, model: image.model })
         return
       }
@@ -324,7 +327,7 @@ export function createApp({ root, harness = null, log = () => {} }) {
         const audio = settings.tts.vendor === 'system'
           ? await studio.speakLocal({ text, voice: body.voice || settings.tts.voice, rate: body.rate || settings.tts.rate, signal: controller.signal })
           : await synthesizeSpeech({ settings, text, voice: body.voice, signal: controller.signal })
-        const asset = await media.save('_test', audio.buffer, { kind: 'audio', source: 'ai', mime: audio.mime, prompt: text })
+        const asset = await media.save(TEST_MEDIA_PID, audio.buffer, { kind: 'audio', source: 'ai', mime: audio.mime, prompt: text })
         sendJson(res, { ok: true, ms: Date.now() - started, asset })
         return
       }

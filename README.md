@@ -10,6 +10,8 @@ DeepSeek Harness 的 AI 短剧制作插件。从一句话梗概开始，依次�
 
 不装 Harness、不填 Key，先在浏览器里看界面：<https://qingshui59.github.io/dsh-drama-board/>
 
+课程展示页：[映序 Studio · 我的 DeepSeek Harness](https://qingshui59.github.io/dsh-drama-board/QSZ20260371-%E9%83%AD%E4%BF%8A%E6%9D%B0-%E6%88%91%E7%9A%84DeepSeekHarness.html)，包含制作流程、功能截图和第 1 集成片。
+
 演示页里有两个项目：
 
 - **雨衣老人**：2026-11-19 验收时真跑过的那一版——硅基流动 Kwai-Kolors 出的定妆照和关键帧、MiniMax 图生视频、本机 ffmpeg 合成的 720×1280 成片，素材都在 `docs/api/media/` 里，可以直接看画面、播片段和成片。
